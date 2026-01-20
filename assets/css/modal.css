@@ -1,0 +1,480 @@
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(22,44,79,0.8);
+    overflow: auto;
+    -webkit-transform: scaleY(0.01) scaleX(0);
+    -ms-transform: scaleY(0.01) scaleX(0);
+    transform: scaleY(0.01) scaleX(0);
+    -webkit-animation: unfoldIn 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+    animation: unfoldIn 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+.modal.out {
+    -webkit-transform: scale(1);
+    -ms-transform: scale(1);
+    transform: scale(1);
+    -webkit-animation: unfoldOut 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+    animation: unfoldOut 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+@-webkit-keyframes unfoldIn {
+    0% {
+        -webkit-transform: scaleY(0.005) scaleX(0);
+        transform: scaleY(0.005) scaleX(0);
+    }
+    50% {
+        -webkit-transform: scaleY(0.005) scaleX(1);
+        transform: scaleY(0.005) scaleX(1);
+    }
+    100% {
+        -webkit-transform: scaleY(1) scaleX(1);
+        transform: scaleY(1) scaleX(1);
+    }
+}
+@keyframes unfoldIn {
+    0% {
+        -webkit-transform: scaleY(0.005) scaleX(0);
+        transform: scaleY(0.005) scaleX(0);
+    }
+    50% {
+        -webkit-transform: scaleY(0.005) scaleX(1);
+        transform: scaleY(0.005) scaleX(1);
+    }
+    100% {
+        -webkit-transform: scaleY(1) scaleX(1);
+        transform: scaleY(1) scaleX(1);
+    }
+}
+@-webkit-keyframes unfoldOut {
+    0% {
+        -webkit-transform: scaleY(1) scaleX(1);
+        transform: scaleY(1) scaleX(1);
+    }
+    50% {
+        -webkit-transform: scaleY(0.005) scaleX(1);
+        transform: scaleY(0.005) scaleX(1);
+    }
+    100% {
+        -webkit-transform: scaleY(0.005) scaleX(0);
+        transform: scaleY(0.005) scaleX(0);
+    }
+}
+@keyframes unfoldOut {
+    0% {
+        -webkit-transform: scaleY(1) scaleX(1);
+        transform: scaleY(1) scaleX(1);
+    }
+    50% {
+        -webkit-transform: scaleY(0.005) scaleX(1);
+        transform: scaleY(0.005) scaleX(1);
+    }
+    100% {
+        -webkit-transform: scaleY(0.005) scaleX(0);
+        transform: scaleY(0.005) scaleX(0);
+    }
+}
+.modal-content {
+    width: 100%;
+    height: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-animation: zoomIn 1s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+    animation: zoomIn 1s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+@-webkit-keyframes zoomIn {
+    0% {
+        -webkit-transform: scale(0);
+        transform: scale(0);
+    }
+    100% {
+        -webkit-transform: scale(1);
+        transform: scale(1);
+    }
+}
+@keyframes zoomIn {
+    0% {
+        -webkit-transform: scale(0);
+        transform: scale(0);
+    }
+    100% {
+        -webkit-transform: scale(1);
+        transform: scale(1);
+    }
+}
+.close{
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    transform: rotate(-45deg);
+    z-index: 99;
+}
+.close:before,
+.close:after{
+    content: "";
+    position: absolute;
+    background-color: #A1A6AE;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    right: 0;
+    margin: auto;
+}
+.close:before{
+    width: 100%;
+    height: 2px;
+}
+.close:after{
+    width: 2px;
+    height: 100%;
+}
+
+
+.modal-our-work{
+    max-width: 1000px;
+    width: 100%;
+    background: #FFFFFF;
+    padding: 40px 25px 0 40px;
+    position: relative;
+}
+.modal-our-work:after{
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 154px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 64.58%, #FFFFFF 100%);
+}
+.modal-our-work h3{
+    font-family: 'Montserrat';
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 45px;
+    color: #333333;
+}
+.modal-work__flex{
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    height: 740px;
+    overflow-y: scroll;
+    padding-right: 20px;
+}
+.modal-work__flex::-webkit-scrollbar {
+    width: 8px;
+    height: 100%;
+    cursor: pointer;
+    position: absolute;
+    background: #F3F4F6;
+    border-radius: 0;
+}
+.modal-work__flex::-webkit-scrollbar-thumb {
+    width: 8px;
+    height: 10px;
+    cursor: pointer;
+    background: #043598;
+    border-radius: 0;
+}
+.modal-work__flex .completed-work__href{
+    grid-column: unset;
+    grid-row: unset;
+    width: 32%;
+    margin-bottom: 20px;
+}
+.modal-work__flex .completed-work__href img{
+    width: 100%;
+}
+.modal-games__gallery{
+    margin-top: 30px;
+    padding-bottom: 25px;
+}
+.gallery__slid__photo{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+.modal-slider-small{
+    margin-top: 30px;
+}
+.our-games__img{
+    cursor: pointer;
+}
+.gallery-modal-prev, .gallery-modal-next{
+    position: absolute;
+    top: 50%;
+    z-index: 999;
+    cursor: pointer;
+}
+.gallery-modal-prev{
+    left: 0;
+}
+.gallery-modal-next{
+    right: 0;
+}
+.btn__red{
+    max-width: 335px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 69px;
+    background: #E40E36;
+    font-family: 'Montserrat';
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 24px;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    margin-top: 30px;
+}
+.modal-registration{
+    max-width: 415px;
+    width: 100%;
+    position: relative;
+    background: #FFFFFF;
+    padding: 40px;
+}
+.modal-registration h4{
+    font-family: 'Montserrat';
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 45px;
+    color: #333333;
+}
+.modal-registration>p{
+    font-weight: 400;
+    margin-top: 12px;
+    margin-bottom: 33px;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.personal-data{
+    max-width: 1000px;
+    width: 100%;
+    background: #FFFFFF;
+    position: relative;
+    padding: 40px;
+}
+.personal-data:after{
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 154px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 64.58%, #FFFFFF 100%);
+}
+.personal-data h4{
+    font-family: 'Montserrat';
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 45px;
+    color: #333333;
+}
+.personal-data__sc{
+    overflow-y: scroll;
+    padding-right: 8px;
+}
+.personal-data__sc::-webkit-scrollbar {
+    width: 8px;
+    height: 100%;
+    cursor: pointer;
+    position: absolute;
+    background: #F3F4F6;
+    border-radius: 0;
+}
+.personal-data__sc::-webkit-scrollbar-thumb {
+    width: 8px;
+    height: 10px;
+    cursor: pointer;
+    background: #043598;
+    border-radius: 0;
+}
+.personal-data__text{
+    height: 740px;
+
+}
+.personal-data__text strong{
+    font-family: 'Montserrat';
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 27px;
+    color: #333333;
+    display: block;
+    margin-top: 30px;
+}
+.personal-data__text p{
+    margin-top: 25px;
+    font-size: 16px;
+    line-height: 23px;
+}
+.too-simple{
+    position: relative;
+    padding-bottom: 15px;
+}
+.too-simple label input{
+    border: 1px solid #F2C94C;
+    color: #F2C94C;
+
+}
+.too-simple label input::placeholder{
+    color: #F2C94C;
+}
+.too-simple p{
+    position: absolute;
+    bottom: -9px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 16px;
+    color: #F2C94C;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-top: 8px;
+}
+.please-enter{
+    position: relative;
+    padding-bottom: 15px;
+}
+.please-enter label input{
+    border: 1px solid #EB5757;
+    color: #EB5757;
+}
+.please-enter label input::placeholder{
+    color: #EB5757;
+}
+.please-enter p{
+    position: absolute;
+    bottom: -9px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 16px;
+    color: #FE5656;
+    margin-top: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.completed-successfully{
+    position: relative;
+}
+.completed-successfully:before{
+    content: url("../img/uspesh.png");
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    top: 14px;
+    right: 13px;
+}
+.completed-successfully label input{
+    border: 1px solid #1FC72B;
+    color: #1FC72B;
+}
+.completed-successfully label input::placeholder{
+    color: #1FC72B;
+}
+@media (max-width: 1600px){
+    .personal-data {
+        max-width: 900px;
+    }
+    .personal-data__text {
+        height: 540px;
+    }
+}
+@media (max-width: 1399px){
+    .modal-our-work {
+        max-width: 830px;
+    }
+    .modal-work__flex {
+        height: 500px;
+    }
+    .gallery__slid__photo {
+        max-width: 340px;
+        margin: 0 auto;
+    }
+}
+@media (max-width: 991px){
+    .modal-our-work {
+        padding: 40px 20px 0 25px;
+    }
+    .modal-work__flex {
+        height: 500px;
+    }
+    .gallery__slid__photo {
+        max-width: 340px;
+        margin: 0 auto;
+    }
+    .modal-our-work h3 {
+        font-size: 26px;
+        line-height: 37px;
+    }
+
+}
+@media (max-width: 570px){
+    .modal-work__flex .completed-work__href {
+        width: 48%;
+        margin-bottom: 15px;
+    }
+    .modal-our-work h3 {
+        font-size: 24px;
+        line-height: 34px;
+    }
+
+    .modal-registration {
+        padding: 30px 20px;
+    }
+    .modal-registration h4 {
+        font-size: 24px;
+        line-height: 34px;
+    }
+    .btn__red {
+        height: 55px;
+        font-size: 16px;
+        line-height: 20px;
+        margin-top: 20px;
+    }
+    .personal-data {
+        padding: 30px 20px;
+    }
+    .personal-data__text strong {
+        font-size: 18px;
+        line-height: 23px;
+        margin-top: 20px;
+    }
+    .personal-data__text p {
+        margin-top: 20px;
+        font-size: 16px;
+        line-height: 22px;
+    }
+    .personal-data h4 {
+        font-size: 24px;
+        line-height: 34px;
+    }
+    .modal-our-work {
+        padding: 40px 15px 0 25px;
+    }
+}
